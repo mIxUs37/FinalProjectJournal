@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="009-create-announcements" author="akim">
+        <createTable tableName="announcements">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="course_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="author_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="title" type="varchar(160)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="message" type="text">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="timestamp" >
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="is_published" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="announcements"
+                baseColumnNames="course_id"
+                referencedTableName="courses"
+                referencedColumnNames="id"
+                constraintName="fk_announcements_course_id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_announcements_course_id" tableName="announcements">
+            <column name="course_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_announcements_author_id" tableName="announcements">
+            <column name="author_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="015-seed-users" author="akim">
+        <insert tableName="users">
+            <column name="email" value="adminakim@mail.com"/>
+            <column name="password_hash" value="$2b$10$YCF69zJO1kSKGm9Y6mWFo.847NEr.V2SS66EaFoQWY3ltIYAuRJsC"/>
+            <column name="full_name" value="Akim Shakirov"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="email" value="teacherakim@mail.com"/>
+            <column name="password_hash" value="$2b$10$9irlnuglOebg2rz1Un.UhecfDF2sWy6CTMSSed0/.5Gaed1ex23te"/>
+            <column name="full_name" value="Akim Shakirov"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="email" value="studentaitzhan@mail.com"/>
+            <column name="password_hash" value="$2b$10$SCNRFESFCs4xiSP391EKWuc/m2gbz/8gIyNKkMyWgxNKyzUJnYRnu"/>
+            <column name="full_name" value="Aben Aitzhan"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

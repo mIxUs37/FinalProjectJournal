@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="db/changelog/changes/001-create-courses.xml"/>
+    <include file="db/changelog/changes/002-create-modules.xml"/>
+    <include file="db/changelog/changes/003-create-lessons.xml"/>
+    <include file="db/changelog/changes/004-create-assignments.xml"/>
+    <include file="db/changelog/changes/005-create-submissions.xml"/>
+    <include file="db/changelog/changes/006-create-grades.xml"/>
+    <include file="db/changelog/changes/007-create-study-groups.xml"/>
+    <include file="db/changelog/changes/008-create-enrollments.xml"/>
+    <include file="db/changelog/changes/009-create-announcements.xml"/>
+    <include file="db/changelog/changes/010-create-calendar-events.xml"/>
+    <include file="db/changelog/changes/011-create-users.xml"/>
+    <include file="db/changelog/changes/012-create-roles.xml"/>
+    <include file="db/changelog/changes/013-create-user-roles.xml"/>
+    <include file="db/changelog/changes/014-seed-roles.xml"/>
+    <include file="db/changelog/changes/015-seed-users.xml"/>
+    <include file="db/changelog/changes/016-seed-user-roles.xml"/>
+    <include file="db/changelog/changes/017-seed-study-groups.xml"/>
+    <include file="db/changelog/changes/018-seed-courses.xml"/>
+    <include file="db/changelog/changes/019-seed-modules.xml"/>
+    <include file="db/changelog/changes/020-seed-lessons.xml"/>
+    <include file="db/changelog/changes/021-seed-assignments.xml"/>
+    <include file="db/changelog/changes/022-seed-submissions.xml"/>
+    <include file="db/changelog/changes/023-seed-grades.xml"/>
+    <include file="db/changelog/changes/024-fix-timestamps-defaults.xml"/>
+    <include file="db/changelog/changes/025-seed-announcements.xml"/>
+    <include file="db/changelog/changes/026-seed-enrollments.xml"/>
+    <include file="db/changelog/changes/027-seed-calendar-events.xml"/>
+
+
+</databaseChangeLog>

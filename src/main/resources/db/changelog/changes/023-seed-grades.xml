@@ -1,0 +1,15 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="023-seed-grades" author="akim">
+        <insert tableName="grades">
+            <column name="submission_id" valueNumeric="1"/>
+            <column name="teacher_id" valueNumeric="2"/>
+            <column name="score" valueNumeric="95"/>
+            <column name="feedback" value="Well done"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="024-1-default-submitted-at" author="akim">
+        <addDefaultValue
+                tableName="submissions"
+                columnName="submitted_at"
+                defaultValueComputed="now()"/>
+    </changeSet>
+
+    <changeSet id="024-2-default-graded-at" author="akim">
+        <addDefaultValue
+                tableName="grades"
+                columnName="graded_at"
+                defaultValueComputed="now()"/>
+    </changeSet>
+
+    <changeSet id="024-3-backfill-null-submitted-at" author="akim">
+        <sql>
+            update submissions
+            set submitted_at = now()
+            where submitted_at is null;
+        </sql>
+    </changeSet>
+
+    <changeSet id="024-4-backfill-null-graded-at" author="akim">
+        <sql>
+            update grades
+            set graded_at = now()
+            where graded_at is null;
+        </sql>
+    </changeSet>
+
+    <changeSet id="024-announcements-created-at-default" author="akim">
+        <addDefaultValue
+                tableName="announcements"
+                columnName="created_at"
+                defaultValueComputed="now()"/>
+    </changeSet>
+
+    <changeSet id="024-enrollments-enrolled-at-default" author="akim">
+        <addDefaultValue
+                tableName="enrollments"
+                columnName="enrolled_at"
+                defaultValueComputed="now()"/>
+    </changeSet>
+
+    <changeSet id="024-enrollments-backfill-null" author="akim">
+        <sql>
+            update enrollments
+            set enrolled_at = now()
+            where enrolled_at is null;
+        </sql>
+    </changeSet>
+
+
+</databaseChangeLog>

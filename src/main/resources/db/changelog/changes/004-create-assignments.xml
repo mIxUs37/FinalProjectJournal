@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004-create-assignments" author="akim">
+        <createTable tableName="assignments">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="lesson_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="title" type="varchar(160)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="description" type="text"/>
+
+            <column name="deadline" type="timestamp" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="max_score" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="assignments"
+                baseColumnNames="lesson_id"
+                referencedTableName="lessons"
+                referencedColumnNames="id"
+                constraintName="fk_assignments_lesson_id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_assignments_lesson_id" tableName="assignments">
+            <column name="lesson_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

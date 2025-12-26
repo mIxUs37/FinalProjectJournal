@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="008-create-enrollments" author="akim">
+        <createTable tableName="enrollments">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="course_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="group_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="student_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="enrolled_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="varchar(30)" defaultValue="ACTIVE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="enrollments"
+                baseColumnNames="course_id"
+                referencedTableName="courses"
+                referencedColumnNames="id"
+                constraintName="fk_enrollments_course_id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="enrollments"
+                baseColumnNames="group_id"
+                referencedTableName="study_groups"
+                referencedColumnNames="id"
+                constraintName="fk_enrollments_group_id"
+                onDelete="CASCADE"/>
+
+        <addUniqueConstraint
+                tableName="enrollments"
+                columnNames="course_id, student_id"
+                constraintName="uq_enrollments_course_student"/>
+
+        <createIndex indexName="idx_enrollments_course_id" tableName="enrollments">
+            <column name="course_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_enrollments_group_id" tableName="enrollments">
+            <column name="group_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_enrollments_student_id" tableName="enrollments">
+            <column name="student_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,16 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="021-seed-assignments" author="akim">
+        <insert tableName="assignments">
+            <column name="lesson_id" valueNumeric="1"/>
+            <column name="title" value="REST API Homework"/>
+            <column name="description" value="Create CRUD endpoints"/>
+            <column name="deadline" valueDate="2025-12-31T23:59:00"/>
+            <column name="max_score" valueNumeric="100"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="010-create-calendar-events" author="akim">
+        <createTable tableName="calendar_events">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="course_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="title" type="varchar(160)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="description" type="text"/>
+
+            <column name="event_type" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="start_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="end_at" type="timestamp"/>
+
+            <column name="created_by" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="calendar_events"
+                baseColumnNames="course_id"
+                referencedTableName="courses"
+                referencedColumnNames="id"
+                constraintName="fk_calendar_events_course_id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_calendar_events_course_id" tableName="calendar_events">
+            <column name="course_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_calendar_events_start_at" tableName="calendar_events">
+            <column name="start_at"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

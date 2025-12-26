@@ -1,0 +1,16 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="025-seed-announcements" author="akim">
+        <insert tableName="announcements">
+            <column name="course_id" valueNumeric="1"/>
+            <column name="author_id" valueNumeric="2"/>
+            <column name="title" value="Welcome"/>
+            <column name="message" value="Course has started"/>
+            <column name="is_published" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

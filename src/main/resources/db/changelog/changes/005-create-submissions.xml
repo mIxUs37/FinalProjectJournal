@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="005-create-submissions" author="akim">
+        <createTable tableName="submissions">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="assignment_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="student_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="content" type="text"/>
+
+            <column name="file_url" type="varchar(500)"/>
+
+            <column name="submitted_at" type="timestamp" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="varchar(30)" defaultValue="SUBMITTED">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="submissions"
+                baseColumnNames="assignment_id"
+                referencedTableName="assignments"
+                referencedColumnNames="id"
+                constraintName="fk_submissions_assignment_id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_submissions_assignment_id" tableName="submissions">
+            <column name="assignment_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_submissions_student_id" tableName="submissions">
+            <column name="student_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

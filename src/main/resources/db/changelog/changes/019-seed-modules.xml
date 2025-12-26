@@ -1,0 +1,14 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="019-seed-modules" author="akim">
+        <insert tableName="modules">
+            <column name="course_id" valueNumeric="1"/>
+            <column name="title" value="Spring Boot Basics"/>
+            <column name="order_index" valueNumeric="1"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

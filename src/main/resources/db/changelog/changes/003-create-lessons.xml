@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-create-lessons" author="akim">
+        <createTable tableName="lessons">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="module_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="title" type="varchar(150)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="content" type="text"/>
+
+            <column name="order_index" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="lessons"
+                baseColumnNames="module_id"
+                referencedTableName="modules"
+                referencedColumnNames="id"
+                constraintName="fk_lessons_module_id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_lessons_module_id" tableName="lessons">
+            <column name="module_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

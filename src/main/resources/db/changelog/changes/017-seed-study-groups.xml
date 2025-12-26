@@ -1,0 +1,14 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="017-seed-study-groups" author="akim">
+        <insert tableName="study_groups">
+            <column name="name" value="SE-21"/>
+            <column name="year" valueNumeric="2021"/>
+            <column name="faculty" value="IT"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
